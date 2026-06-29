@@ -14,7 +14,6 @@ from services.product_service import ProductService
 router = APIRouter()
 
 
-# Get All Products
 @router.get(
     "/products",
     response_model=list[ProductResponse]
@@ -26,7 +25,6 @@ def get_all_products(
     return ProductService.get_all_products(db)
 
 
-# Get Product By Id
 @router.get(
     "/products/{product_id}",
     response_model=ProductResponse
@@ -42,7 +40,7 @@ def get_product_by_id(
     )
 
 
-# Create Product
+
 @router.post(
     "/products",
     response_model=ProductResponse
@@ -58,7 +56,6 @@ def create_product(
     )
 
 
-# Update Product
 @router.put(
     "/products/{product_id}",
     response_model=ProductResponse
@@ -76,7 +73,6 @@ def update_product(
     )
 
 
-# Delete Product
 @router.delete("/products/{product_id}")
 def delete_product(
     product_id: int,

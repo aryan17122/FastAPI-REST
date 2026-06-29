@@ -17,5 +17,5 @@ app.include_router(router)
 def greet():
 
     return {
-        "message": "Welcome to Telisko Trac"
+        "message": "Welcome to Aryan's Product API"
     }

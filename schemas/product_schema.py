@@ -33,7 +33,7 @@ class ProductUpdate(BaseModel):
     quantity: int = Field(ge=0)
 
 
-# Response DTO
+# Response D
 class ProductResponse(BaseModel):
 
     id: int

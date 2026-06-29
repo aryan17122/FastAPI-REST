@@ -1,7 +1,10 @@
 __pycache__/
 *.pyc
+myenv/
 .env
-venv/
-.venv/
-.idea/
+
 .vscode/
+
+.idea/
+
+*.log
