@@ -1,202 +1,409 @@
 # FastAPI Product Management API
 
-A production-ready RESTful Product Management API built using FastAPI, PostgreSQL, SQLAlchemy, and Pydantic following Layered Architecture principles. The application is containerized using Docker and demonstrates clean separation of concerns through Router, Service, and Repository layers.
+A production-ready RESTful Product Management API built using **FastAPI**, **PostgreSQL**, **SQLAlchemy**, and **Pydantic** following **Layered Architecture** principles.
 
-## Features
+The application supports multiple deployment options:
 
-* Create Product
-* Get All Products
-* Get Product By ID
-* Update Product
-* Delete Product
-* PostgreSQL Database Integration
-* SQLAlchemy ORM
-* Pydantic Request Validation
-* Response DTOs
-* Dependency Injection
-* Layered Architecture
-* Environment Variable Configuration
-* Dockerized Deployment
-* Auto-generated Swagger Documentation
+- ✅ Local Development
+- ✅ Docker
+- ✅ Docker Compose
+- ✅ Kubernetes
+- ✅ Helm Chart Deployment
 
-## Tech Stack
+This project demonstrates how to build and deploy a production-style FastAPI application from development to container orchestration.
 
-* Python 3.11
-* FastAPI
-* PostgreSQL
-* SQLAlchemy
-* Pydantic
-* Uvicorn
-* Docker
+---
 
-## Project Structure
+# Features
+
+- CRUD Product APIs
+- PostgreSQL Integration
+- SQLAlchemy ORM
+- Pydantic Validation
+- Layered Architecture
+- Repository Pattern
+- Service Layer
+- Dependency Injection
+- Environment Variable Configuration
+- Docker Support
+- Docker Compose Support
+- Kubernetes Deployment
+- Helm Chart Deployment
+- Persistent Storage using StatefulSet
+- Kubernetes Secrets & ConfigMaps
+- Auto-generated Swagger Documentation
+
+---
+
+# Tech Stack
+
+### Backend
+
+- Python 3.11
+- FastAPI
+- SQLAlchemy
+- Pydantic
+- Uvicorn
+
+### Database
+
+- PostgreSQL
+
+### DevOps
+
+- Docker
+- Docker Compose
+- Kubernetes
+- Helm
+- Minikube
+
+---
+
+# Project Structure
 
 ```text
-app/
+Fast_api/
 │
-├── main.py
-│
-├── routers/
-│   └── product_router.py
-│
-├── services/
-│   └── product_service.py
-│
-├── repositories/
-│   └── product_repository.py
-│
-├── schemas/
-│   └── product_schema.py
+├── database/
 │
 ├── models/
-│   └── product_model.py
 │
-├── database.py
-├── config.py
+├── repositories/
 │
+├── routers/
+│
+├── schemas/
+│
+├── services/
+│
+├── fastapi-chart/
+│   │
+│   ├── Chart.yaml
+│   ├── values.yaml
+│   ├── .helmignore
+│   │
+│   └── templates/
+│       ├── _helpers.tpl
+│       ├── 01-namespace.yaml
+│       ├── 02-secret.yaml
+│       ├── 03-configmap.yaml
+│       ├── 04-postgres-service.yaml
+│       ├── 05-postgres-statefulset.yaml
+│       ├── 06-fastapi-deployment.yaml
+│       └── 07-fastapi-service.yaml
+│
+├── k8s/
+│   ├── 01-namespace.yaml
+│   ├── 02-secret.yaml
+│   ├── 03-configmap.yaml
+│   ├── 04-postgres-service.yaml
+│   ├── 05-postgres-statefulset.yaml
+│   ├── 06-fastapi-deployment.yaml
+│   └── 07-fastapi-service.yaml
+│
+├── main.py
 ├── requirements.txt
 ├── Dockerfile
-└── .dockerignore
+├── docker-compose.yml
+├── .dockerignore
+├── .gitignore
+└── README.md
 ```
 
-## Architecture
+---
 
-```text
+# Architecture
+
+```
+                    Client
+                       │
+                       ▼
+                FastAPI Router
+                       │
+                       ▼
+                Service Layer
+                       │
+                       ▼
+             Repository Layer
+                       │
+                       ▼
+               SQLAlchemy ORM
+                       │
+                       ▼
+                 PostgreSQL
+```
+
+---
+
+# Layered Architecture
+
+```
 Client
-  │
-  ▼
-Router Layer
-  │
-  ▼
-Service Layer
-  │
-  ▼
-Repository Layer
-  │
-  ▼
-PostgreSQL Database
+   │
+   ▼
+Router
+   │
+   ▼
+Service
+   │
+   ▼
+Repository
+   │
+   ▼
+Database
 ```
 
-## Installation
+Each layer has a single responsibility.
 
-### Clone Repository
+- **Router**
+  - Handles HTTP Requests
+  - Request Validation
+  - Response Models
+
+- **Service**
+  - Business Logic
+
+- **Repository**
+  - Database Operations
+
+- **Database**
+  - PostgreSQL
+
+---
+
+# Installation
+
+Clone Repository
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/<username>/fastapi-product-api.git
+
 cd fastapi-product-api
 ```
 
-### Create Virtual Environment
+Create Virtual Environment
 
 ```bash
-python -m venv venv
+python -m venv myenv
 ```
 
-Windows:
+Windows
 
 ```bash
-venv\Scripts\activate
+myenv\Scripts\activate
 ```
 
-Linux/Mac:
+Linux / Mac
 
 ```bash
-source venv/bin/activate
+source myenv/bin/activate
 ```
 
-### Install Dependencies
+Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## Database Configuration
+---
 
-Configure the database connection using an environment variable:
+# Environment Variables
 
-```bash
-DATABASE_URL=postgresql://postgres:password@localhost:5432/aryan
+```text
+DATABASE_URL=postgresql://postgres:12345678@localhost:5432/aryan
 ```
 
-If the environment variable is not provided, the application uses the default configuration defined in `config.py`.
+---
 
-## Run Application Locally
+# Run Locally
 
 ```bash
 uvicorn main:app --reload
 ```
 
-Application URL:
+Open
 
-```text
-http://127.0.0.1:8000
+```
+http://127.0.0.1:8000/docs
 ```
 
-## Docker Support
+---
 
-### Build Docker Image
+# Docker
+
+Build Image
 
 ```bash
-docker build -t fastapi-product-api .
+docker build -t fastapi-rest .
 ```
 
-### Run Docker Container
+Run Container
 
 ```bash
-docker run -p 8000:8000 fastapi-product-api
+docker run -p 8000:8000 fastapi-rest
 ```
 
-### Verify Running Container
+Verify
 
 ```bash
 docker ps
 ```
 
-Application URL:
+---
 
-```text
-http://localhost:8000
+# Docker Compose
+
+Start
+
+```bash
+docker compose up -d
 ```
 
-## API Endpoints
+Stop
 
-| Method | Endpoint       | Description       |
-| ------ | -------------- | ----------------- |
-| POST   | /products      | Create Product    |
-| GET    | /products      | Get All Products  |
-| GET    | /products/{id} | Get Product By ID |
-| PUT    | /products/{id} | Update Product    |
-| DELETE | /products/{id} | Delete Product    |
+```bash
+docker compose down
+```
 
-## API Documentation
+---
+
+# Kubernetes Deployment
+
+Apply Kubernetes Manifests
+
+```bash
+kubectl apply -f k8s/
+```
+
+Verify Resources
+
+```bash
+kubectl get all -n fastapi-app
+```
+
+Verify PVC
+
+```bash
+kubectl get pvc -n fastapi-app
+```
+
+Open Application
+
+```bash
+minikube service fastapi-service -n fastapi-app
+```
+
+---
+
+# Helm Deployment
+
+Lint Chart
+
+```bash
+helm lint ./fastapi-chart
+```
+
+Preview Templates
+
+```bash
+helm template fastapi ./fastapi-chart
+```
+
+Install Chart
+
+```bash
+helm install fastapi ./fastapi-chart
+```
+
+Upgrade
+
+```bash
+helm upgrade fastapi ./fastapi-chart
+```
+
+List Releases
+
+```bash
+helm list
+```
+
+Uninstall
+
+```bash
+helm uninstall fastapi
+```
+
+---
+
+# Kubernetes Resources Used
+
+- Namespace
+- Secret
+- ConfigMap
+- StatefulSet
+- Deployment
+- Service
+- Persistent Volume Claim
+- Helm Templates
+
+---
+
+# API Endpoints
+
+| Method | Endpoint | Description |
+|----------|----------------|----------------|
+| GET | /products | Get All Products |
+| GET | /products/{id} | Get Product By ID |
+| POST | /products | Create Product |
+| PUT | /products/{id} | Update Product |
+| DELETE | /products/{id} | Delete Product |
+
+---
+
+# Swagger Documentation
 
 Swagger UI
 
-```text
+```
 http://localhost:8000/docs
 ```
 
 ReDoc
 
-```text
+```
 http://localhost:8000/redoc
 ```
 
-## Learning Outcomes
+---
 
-* FastAPI Application Development
-* REST API Design Principles
-* Layered Architecture
-* Repository Pattern
-* Service Layer Implementation
-* Dependency Injection
-* SQLAlchemy ORM
-* PostgreSQL Integration
-* DTO-based Request and Response Validation
-* Environment Variable Management
-* Docker Fundamentals
-* Containerized Application Deployment
+# Learning Outcomes
 
-## Author
+Through this project I learned:
 
-Aryan Singh
+- FastAPI
+- REST API Design
+- SQLAlchemy ORM
+- Pydantic
+- Repository Pattern
+- Layered Architecture
+- Dependency Injection
+- PostgreSQL
+- Docker
+- Docker Networking
+- Docker Compose
+- Kubernetes Architecture
+- Deployment
+- StatefulSet
+- Services
+- ConfigMaps
+- Secrets
+- Persistent Volumes
+- Helm Chart Development
+- Helm Templates
+
+---
+
+# Author
+
+**Aryan Singh**
+
