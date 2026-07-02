@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+
+metadata:
+  name: postgres-config
+  namespace: fastapi-app
+
+data:
+  POSTGRES_DB: aryan
+  POSTGRES_HOST: postgres-service
+  POSTGRES_PORT: "5432"

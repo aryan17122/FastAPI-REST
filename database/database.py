@@ -4,8 +4,9 @@ import os
 
 DATABASE_URL = os.getenv(
     "DATABASE_URL",
-    "postgresql://postgres:12345678@localhost:5432/aryan"
+    "postgresql://postgres:12345678@postgres-service:5432/aryan"
 )
+
 engine = create_engine(DATABASE_URL)
 
 SessionLocal = sessionmaker(
